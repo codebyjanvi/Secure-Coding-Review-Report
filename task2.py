@@ -1,0 +1,22 @@
+import sqlite3
+import hashlib
+
+conn = sqlite3.connect("users.db")
+cursor = conn.cursor()
+
+username = input("Enter username: ")
+password = input("Enter password: ")
+
+hashed_password = hashlib.sha256(password.encode()).hexdigest()
+
+query = "SELECT * FROM users WHERE username=? AND password=?"
+cursor.execute(query, (username, hashed_password))
+
+result = cursor.fetchone()
+
+if result:
+    print("Login Successful")
+else:
+    print("Invalid Login")
+
+print("Database and users table created successfully")
